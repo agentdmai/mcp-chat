@@ -78,6 +78,7 @@ export class MCPClientManager {
       }
       this.client = null;
       this.transport = null;
+      this.pushDetected = false;
     }
   }
 

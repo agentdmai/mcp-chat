@@ -35,10 +35,13 @@ function AppContent() {
       }
     } else if (event === 'new-messages') {
       const payload = data as { messages: Message[]; conversationKeys: string[] };
-      dispatch({ type: 'NEW_MESSAGES', messages: payload.messages, conversationKeys: payload.conversationKeys });
+      dispatch({ type: 'NEW_MESSAGES', messages: payload.messages });
     } else if (event === 'poll-status') {
       const payload = data as { active: boolean };
       dispatch({ type: 'POLL_STATUS', active: payload.active });
+    } else if (event === 'poll-error') {
+      const payload = data as { error: string };
+      dispatch({ type: 'POLL_ERROR', error: payload.error });
     }
   }, [dispatch]);
 

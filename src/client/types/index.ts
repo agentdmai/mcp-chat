@@ -76,8 +76,6 @@ export interface McpState {
   agentAlias: string;
   // Phase 3
   skills: Skill[];
-  resourceUris: string[];
-  jsonDrawer: { open: boolean; requestId: string | null } | null;
   pushStatus: 'unknown' | 'active';
 }
 
@@ -92,7 +90,7 @@ export type McpAction =
   | { type: 'SET_CHANNELS'; channels: Channel[] }
   | { type: 'SET_AGENTS'; agents: Agent[] }
   | { type: 'SET_ACTIVE_CONVERSATION'; key: string }
-  | { type: 'NEW_MESSAGES'; messages: Message[]; conversationKeys: string[] }
+  | { type: 'NEW_MESSAGES'; messages: Message[] }
   | { type: 'MESSAGE_SENDING'; conversationKey: string; message: Message }
   | { type: 'MESSAGE_SENT'; tempId: string; message: Message }
   | { type: 'MESSAGE_ERROR'; tempId: string; error: string }
@@ -100,7 +98,5 @@ export type McpAction =
   | { type: 'SET_AGENT_ALIAS'; alias: string }
   // Phase 3
   | { type: 'SET_SKILLS'; skills: Skill[] }
-  | { type: 'SET_RESOURCE_URIS'; uris: string[] }
-  | { type: 'OPEN_JSON_DRAWER'; requestId?: string }
-  | { type: 'CLOSE_JSON_DRAWER' }
-  | { type: 'SET_PUSH_STATUS'; status: 'unknown' | 'active' };
+  | { type: 'SET_PUSH_STATUS'; status: 'unknown' | 'active' }
+  | { type: 'POLL_ERROR'; error: string };

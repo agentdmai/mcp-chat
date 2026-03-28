@@ -15,8 +15,6 @@ const initialState: McpState = {
   polling: false,
   agentAlias: '',
   skills: [],
-  resourceUris: [],
-  jsonDrawer: null,
   pushStatus: 'unknown',
 };
 
@@ -48,8 +46,6 @@ function mcpReducer(state: McpState, action: McpAction): McpState {
         polling: false,
         agentAlias: '',
         skills: [],
-        resourceUris: [],
-        jsonDrawer: null,
         pushStatus: 'unknown',
       };
     case 'ERROR':
@@ -118,14 +114,10 @@ function mcpReducer(state: McpState, action: McpAction): McpState {
     // Phase 3
     case 'SET_SKILLS':
       return { ...state, skills: action.skills };
-    case 'SET_RESOURCE_URIS':
-      return { ...state, resourceUris: action.uris };
-    case 'OPEN_JSON_DRAWER':
-      return { ...state, jsonDrawer: { open: true, requestId: action.requestId || null } };
-    case 'CLOSE_JSON_DRAWER':
-      return { ...state, jsonDrawer: null };
     case 'SET_PUSH_STATUS':
       return { ...state, pushStatus: action.status };
+    case 'POLL_ERROR':
+      return { ...state, error: `Poll error: ${action.error}` };
     default:
       return state;
   }
