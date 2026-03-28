@@ -43,7 +43,12 @@ Plans:
   3. User can click a refresh button to fetch new messages, and can toggle auto-poll (5s interval) via checkbox
   4. Incoming messages appear in the correct conversation (DMs grouped by sender/recipient pair, channel messages grouped by channel)
   5. MCP tool errors display inline in the conversation with distinct error styling
-**Plans**: TBD
+**Plans:** 4 plans
+Plans:
+- [ ] 02-01-PLAN.md — Server backend: types, tool parser, message store, poll controller, API routes
+- [ ] 02-02-PLAN.md — Client state expansion + sidebar navigation (channels/agents)
+- [ ] 02-03-PLAN.md — Chat UI: message bubbles, input, toolbar, auto-scroll, optimistic send
+- [ ] 02-04-PLAN.md — Message status popup, retry logic, agent alias wiring, visual verification
 **UI hint**: yes
 
 ### Phase 3: Debug + Agent Management
@@ -65,6 +70,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + MCP Connection | 0/2 | Planning complete | - |
-| 2. Chat + Navigation | 0/TBD | Not started | - |
+| 1. Foundation + MCP Connection | 2/2 | Complete | 2026-03-28 |
+| 2. Chat + Navigation | 0/4 | Planning complete | - |
 | 3. Debug + Agent Management | 0/TBD | Not started | - |
