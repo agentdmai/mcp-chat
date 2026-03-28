@@ -49,7 +49,7 @@ Plans:
 - [x] 02-02-PLAN.md — Client state expansion + sidebar navigation (channels/agents)
 - [x] 02-03-PLAN.md — Chat UI: message bubbles, input, toolbar, auto-scroll, optimistic send
 - [x] 02-04-PLAN.md — Message status popup, retry logic, agent alias wiring, visual verification
-- [ ] 02-05-PLAN.md — Gap closure: fix double-@ prefix display defect in MessageBubble, MessageInput, ChatToolbar
+- [x] 02-05-PLAN.md — Gap closure: fix double-@ prefix display defect in MessageBubble, MessageInput, ChatToolbar
 **UI hint**: yes
 
 ### Phase 3: Debug + Agent Management
