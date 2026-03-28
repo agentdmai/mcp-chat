@@ -13,7 +13,7 @@ function getConversationTitle(key: string): string {
     return key.slice('channel:'.length);
   }
   if (key.startsWith('dm:')) {
-    return `@ ${key.slice('dm:'.length)}`;
+    return key.slice('dm:'.length);
   }
   return key;
 }

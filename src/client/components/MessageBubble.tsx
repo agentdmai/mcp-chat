@@ -87,7 +87,7 @@ export default function MessageBubble({ message, onClickSent, onRetry }: Message
   // Incoming (received) bubble
   return (
     <div className="mr-auto max-w-[70%]">
-      <span className="text-xs text-slate-500 mb-1 block">@{message.user}</span>
+      <span className="text-xs text-slate-500 mb-1 block">{message.user}</span>
       <div className="px-4 py-2 bg-slate-100 text-slate-900 rounded-2xl rounded-bl-sm">
         <span className="text-sm whitespace-pre-wrap">{message.message}</span>
       </div>

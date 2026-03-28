@@ -169,7 +169,6 @@ export default function ChatPanel() {
         <MessageInput
           activeConversation={null}
           isConnected={false}
-          agentAlias=""
           onSend={handleSend}
         />
       </div>
@@ -188,7 +187,6 @@ export default function ChatPanel() {
         <MessageInput
           activeConversation={null}
           isConnected={true}
-          agentAlias={state.agentAlias}
           onSend={handleSend}
         />
       </div>
@@ -244,7 +242,6 @@ export default function ChatPanel() {
       <MessageInput
         activeConversation={activeConversation}
         isConnected={true}
-        agentAlias={state.agentAlias}
         onSend={handleSend}
       />
     </div>

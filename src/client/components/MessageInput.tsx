@@ -3,7 +3,6 @@ import { useRef, useState, type KeyboardEvent, type ChangeEvent } from 'react';
 interface MessageInputProps {
   activeConversation: string | null;
   isConnected: boolean;
-  agentAlias: string;
   onSend: (text: string) => void;
 }
 
@@ -22,7 +21,7 @@ export default function MessageInput({ activeConversation, isConnected, onSend }
     }
     if (activeConversation.startsWith('dm:')) {
       const alias = activeConversation.slice('dm:'.length);
-      return `Message @${alias}...`;
+      return `Message ${alias}...`;
     }
     return 'Type a message...';
   }
