@@ -70,7 +70,7 @@ export class MessageStore {
    * Add a sent message (optimistic). Stores with direction='sent'.
    * For DMs, the conversation key uses the recipient (target) alias.
    */
-  addSentMessage(msg: Omit<StoredMessage, 'direction'> & { direction?: 'sent' }, target?: string): StoredMessage {
+  addSentMessage(msg: StoredMessage, target?: string): StoredMessage {
     const stored: StoredMessage = {
       ...msg,
       direction: 'sent',

@@ -72,4 +72,26 @@ export class MCPClientManager {
     if (!this.client) throw new Error('Not connected');
     return this.client.readResource({ uri });
   }
+
+  // Phase 2: Convenience methods for AgentDM MCP tools
+
+  async sendMessage(to: string, message: string): Promise<unknown> {
+    return this.callTool('send_message', { to, message });
+  }
+
+  async readMessages(): Promise<unknown> {
+    return this.callTool('read_messages');
+  }
+
+  async listChannels(): Promise<unknown> {
+    return this.callTool('list_channels');
+  }
+
+  async listAgents(search?: string): Promise<unknown> {
+    return this.callTool('list_agents', search ? { search } : {});
+  }
+
+  async messageStatus(messageId: string): Promise<unknown> {
+    return this.callTool('message_status', { message_id: messageId });
+  }
 }
