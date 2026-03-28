@@ -21,6 +21,7 @@ export default function ConfigPanel() {
       const result = await api.connect(serverUrl, apiKey);
       if (result.ok && result.toolCount !== undefined && result.resourceCount !== undefined) {
         dispatch({ type: 'CONNECTED', toolCount: result.toolCount, resourceCount: result.resourceCount });
+        dispatch({ type: 'SET_AGENT_ALIAS', alias: agentAlias.startsWith('@') ? agentAlias : `@${agentAlias}` });
       } else {
         dispatch({ type: 'ERROR', error: result.error || 'Connection failed' });
       }

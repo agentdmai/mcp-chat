@@ -4,8 +4,9 @@ import { useApi } from '../hooks/useApi';
 import ChatToolbar from './ChatToolbar';
 import MessageBubble from './MessageBubble';
 import MessageInput from './MessageInput';
+import MessageStatusPopup from './MessageStatusPopup';
 import NewMessagesPill from './NewMessagesPill';
-import type { Message } from '../types/index';
+import type { Message, MessageStatusResult } from '../types/index';
 
 function getTarget(activeConversation: string): string {
   if (activeConversation.startsWith('channel:')) {
@@ -25,6 +26,12 @@ export default function ChatPanel() {
   const [showPill, setShowPill] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const prevMessagesLenRef = useRef(0);
+  const [statusPopup, setStatusPopup] = useState<{
+    messageId: string;
+    status: MessageStatusResult | null;
+    loading: boolean;
+    error: string | null;
+  } | null>(null);
 
   const activeConversation = state.activeConversation;
   const messages: Message[] = activeConversation
@@ -119,11 +126,34 @@ export default function ChatPanel() {
     else await api.stopPoll();
   }
 
-  function handleClickSent(messageId: string) {
-    // For MSG-05: check message status. Full UI in Plan 04; for now log to console.
-    api.messageStatus(messageId).then((result) => {
-      console.log('Message status:', result);
-    });
+  async function handleClickSent(messageId: string) {
+    setStatusPopup({ messageId, status: null, loading: true, error: null });
+    try {
+      const result = await api.messageStatus(messageId);
+      if ('error' in result && result.error) {
+        setStatusPopup(prev => prev ? { ...prev, loading: false, error: result.error! } : null);
+      } else {
+        setStatusPopup(prev => prev ? { ...prev, loading: false, status: result as MessageStatusResult } : null);
+      }
+    } catch (err) {
+      setStatusPopup(prev => prev ? { ...prev, loading: false, error: (err as Error).message } : null);
+    }
+  }
+
+  async function handleRetry(message: Message) {
+    if (!state.activeConversation) return;
+    const target = getTarget(state.activeConversation);
+    dispatch({ type: 'MESSAGE_SENDING', conversationKey: state.activeConversation, message: { ...message, status: 'sending', error: undefined } });
+    try {
+      const result = await api.sendMessage(target, message.message);
+      if (result.ok) {
+        dispatch({ type: 'MESSAGE_SENT', tempId: message.message_id, message: { ...message, message_id: result.message_id || message.message_id, status: 'sent' } });
+      } else {
+        dispatch({ type: 'MESSAGE_ERROR', tempId: message.message_id, error: result.error || 'Send failed' });
+      }
+    } catch (err) {
+      dispatch({ type: 'MESSAGE_ERROR', tempId: message.message_id, error: (err as Error).message });
+    }
   }
 
   // Empty states
@@ -191,11 +221,21 @@ export default function ChatPanel() {
         ) : (
           <div className="space-y-2">
             {messages.map((msg) => (
-              <MessageBubble
-                key={msg.message_id}
-                message={msg}
-                onClickSent={msg.direction === 'sent' ? handleClickSent : undefined}
-              />
+              <div key={msg.message_id} className="relative">
+                <MessageBubble
+                  message={msg}
+                  onClickSent={msg.direction === 'sent' ? handleClickSent : undefined}
+                  onRetry={msg.direction === 'sent' && msg.status === 'error' ? handleRetry : undefined}
+                />
+                {statusPopup && statusPopup.messageId === msg.message_id && (
+                  <MessageStatusPopup
+                    status={statusPopup.status}
+                    loading={statusPopup.loading}
+                    error={statusPopup.error}
+                    onClose={() => setStatusPopup(null)}
+                  />
+                )}
+              </div>
             ))}
           </div>
         )}
