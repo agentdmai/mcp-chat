@@ -5,6 +5,7 @@ status: draft
 shadcn_initialized: false
 preset: none
 created: 2026-03-28
+revised: 2026-03-28
 ---
 
 # Phase 3 — UI Design Contract
@@ -33,7 +34,7 @@ Declared values (multiples of 4):
 
 | Token | Value | Usage |
 |-------|-------|-------|
-| xs | 4px | Icon gaps (`gap-1`), inline padding between icon and label, copy button padding |
+| xs | 4px | Icon gaps (`gap-1`), inline padding between icon and label, copy button padding, skill tag gaps, compact py |
 | sm | 8px | Compact element spacing (`gap-2`, `p-2`), skill tag internal padding, resource list item gap |
 | md | 16px | Default element spacing (`p-4`, `gap-4`), JSON drawer section padding, skills panel padding |
 | lg | 24px | Section padding (`p-6`), JSON drawer header padding |
@@ -68,10 +69,10 @@ Source: Phase 1/2 typography (inherited). Code size from a2a-simulator JsonDrawe
 |------|-------|-------|
 | Dominant (60%) | `#ffffff` (white) | `bg-white` — page background, main chat area, JSON drawer background |
 | Secondary (30%) | `#f8fafc` / `#f1f5f9` (slate-50/slate-100) | Sidebar background, code block background, skill tag background |
-| Accent (10%) | `#2563eb` (blue-600) | "JSON" button on message bubbles, "Add" skill button, active sidebar item, focus rings |
+| Accent (10%) | `#2563eb` (blue-600) | "JSON" button on message bubbles, "Add Skill" button, active sidebar item, focus rings |
 | Destructive | `#dc2626` (red-600) | Skill remove button hover, error states |
 
-Accent reserved for: "JSON" button text/icon (`text-blue-600`), "Add" skill button background (`bg-blue-600`), active sidebar item highlight (`bg-blue-50 border-l-2 border-blue-600`), input focus rings (`focus:ring-blue-500`), copy-to-clipboard success indicator. Nothing else.
+Accent reserved for: "JSON" button text/icon (`text-blue-600`), "Add Skill" button background (`bg-blue-600`), active sidebar item highlight (`bg-blue-50 border-l-2 border-blue-600`), input focus rings (`focus:ring-blue-500`), copy-to-clipboard success indicator. Nothing else.
 
 ### JSON Code Block Colors
 
@@ -116,10 +117,14 @@ Source: CONTEXT.md specifies gray for N/A and green for active.
 |  | Agents           |  |  | [bubble][JSON]   |  |  | Response          |
 |  |  @ alice         |  |  | [bubble][JSON]   |  |  | { ... }           |
 |  +------------------+  |  |                  |  |  +------------------+
-|  | Skills           |  |  +------------------+  |
+|  | My Skills        |  |  +------------------+  |
 |  | [skill1 x]       |  |  | Message Input     |  |
 |  | [skill2 x]       |  |  | [____________][>] |  |
-|  | [____][Add]      |  |  +------------------+  |
+|  | [____][Add Skill]|  |  +------------------+  |
+|  +------------------+  |                        |
+|  | All Skills       |  |                        |
+|  | skill-a          |  |                        |
+|  | skill-b          |  |                        |
 |  +------------------+  |                        |
 |  | Resources        |  |                        |
 |  | > agents         |  |                        |
@@ -133,7 +138,7 @@ Source: CONTEXT.md specifies gray for N/A and green for active.
 - Left sidebar: `w-80 border-r border-slate-200 flex flex-col` (unchanged)
 - Main area: `flex-1 flex flex-col min-w-0` (unchanged)
 - JSON drawer: fixed overlay, `w-[480px]` right-anchored, `z-50`
-- New sidebar sections (Skills, Resources) appear below Agents when connected
+- New sidebar sections (My Skills, All Skills, Resources) appear below Agents when connected
 
 Source: CONTEXT.md specifies right-side slide-out panel 40% width. 480px fixed width matches a2a-simulator JsonDrawer.tsx exactly.
 
@@ -182,38 +187,51 @@ Source: CONTEXT.md specifies "toolbar action for last request" as second entry p
 ### Skills Panel — `SkillsPanel.tsx`
 
 - Sidebar section, below AgentList
-- Section header: `px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider` — "Skills"
+- Section header: `px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider` — "My Skills"
 - Divider above: `border-t border-slate-200 my-2` (matches existing sidebar section pattern)
 
-#### Current Skills List
+#### Current Skills List (My Skills — editable)
 
-- Container: `px-4 space-y-1.5`
+- Container: `px-4 space-y-1`
 - Skill tag: `inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded-md`
 - Remove button: `text-slate-400 hover:text-red-500 transition-colors` with `X` lucide icon (12px)
   - `aria-label="Remove skill {skill-name}"`
-- Tags layout: `flex flex-wrap gap-1.5`
+- Tags layout: `flex flex-wrap gap-1`
 
 #### Add Skill Input
 
 - Container: `flex items-center gap-2 px-4 mt-2`
-- Input: `flex-1 text-xs px-2 py-1.5 border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500`
+- Input: `flex-1 text-xs px-2 py-1 border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500`
   - Placeholder: "Add skill..."
-- Add button: `text-xs font-medium text-white bg-blue-600 px-3 py-1.5 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed`
-  - Label: "Add"
+- Add button: `text-xs font-medium text-white bg-blue-600 px-3 py-1 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed`
+  - Label: "Add Skill"
   - Disabled when input is empty
-  - Enter key submits (same as clicking Add)
+  - Enter key submits (same as clicking Add Skill)
+
+#### All Skills List (read-only reference)
+
+- Section header: `px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider` — "All Skills"
+- Divider above: `border-t border-slate-200 my-2`
+- Container: `px-4 space-y-1`
+- Skill item: `text-xs text-slate-600 py-1 px-2` — plain text, no remove button, no tag background
+- Layout: `flex flex-col`
+- Data source: fetched via `list_skills` MCP tool; displays all available skills for the connected agent
+- Refresh: re-fetched alongside My Skills after any add/remove operation
+
+Source: CONTEXT.md locked decision — "Show both: My Skills (editable) + All Skills (read-only reference) — leverages list_skills and set_skills".
 
 #### Skills Loading/Empty/Error States
 
 | State | Visual |
 |-------|--------|
 | Loading | `text-xs text-slate-400 animate-pulse px-4` — "Loading skills..." |
-| Empty (no skills) | `text-xs text-slate-400 italic px-4` — "No skills assigned" |
-| Error (load failed) | `text-xs text-red-500 px-4` — "Failed to load skills" |
+| Empty (no my-skills) | `text-xs text-slate-400 italic px-4` — "No skills assigned" |
+| Empty (no all-skills) | `text-xs text-slate-400 italic px-4` — "No skills available" |
+| Error (load failed) | `text-xs text-red-500 px-4` — "Failed to load skills -- retry" (with retry as clickable `text-blue-600 hover:text-blue-700 cursor-pointer underline`) |
 | Saving | Add button shows `opacity-50 cursor-not-allowed`, input disabled |
-| Remove error | Brief `text-xs text-red-500` below tags — "Failed to remove skill" (auto-dismisses after 3s) |
+| Remove error | Brief `text-xs text-red-500` below tags — "Failed to remove skill -- retry" (retry is clickable `text-blue-600`, auto-dismisses after 5s) |
 
-Source: CONTEXT.md specifies "My Skills (editable)" with add/remove. Empty state copy is Claude's discretion — "No skills assigned" chosen as informative and actionable with the input below.
+Source: CONTEXT.md specifies "My Skills (editable)" with add/remove. Empty state copy is Claude's discretion — "No skills assigned" chosen as informative and actionable with the input below. Error states include retry solution paths per checker recommendation.
 
 ### Resource Browser — `ResourceBrowser.tsx`
 
@@ -224,7 +242,7 @@ Source: CONTEXT.md specifies "My Skills (editable)" with add/remove. Empty state
 #### Resource List Items
 
 - Items: `agentdm://agents`, `agentdm://channels`, `agentdm://my-skills`
-- Item: `flex items-center gap-2 px-4 py-1.5 text-sm text-slate-700 cursor-pointer hover:bg-slate-50`
+- Item: `flex items-center gap-2 px-4 py-1 text-sm text-slate-700 cursor-pointer hover:bg-slate-50`
 - Expand icon: `ChevronRight` lucide (14px), rotates 90deg when expanded via `transition-transform duration-150`
 - URI display: `font-mono text-xs text-slate-500` — shows the short form: "agents", "channels", "my-skills"
 - Click: lazy-loads resource content from server (CONTEXT.md specifies lazy-load on expand)
@@ -236,7 +254,7 @@ Source: CONTEXT.md specifies "My Skills (editable)" with add/remove. Empty state
 - Code: `font-mono text-[13px] leading-relaxed text-slate-800` with JSON syntax highlighting (same CSS classes as JSON drawer)
 - JSON formatting depth: full depth with 2-space indentation (Claude's discretion — full depth chosen because resources are reference data, developers need to see the complete structure)
 - Loading: `text-xs text-slate-400 animate-pulse` — "Loading..."
-- Error: `text-xs text-red-500` — "Failed to load resource"
+- Error: `text-xs text-red-500` — "Failed to load resource -- retry" (retry is clickable `text-blue-600 hover:text-blue-700 cursor-pointer underline`)
 
 Source: CONTEXT.md specifies sidebar section with expandable items, click to view formatted JSON in main area. Adapted to inline expandable in sidebar for consistency with the single-panel layout (main area is the chat). Main area display was CONTEXT.md's suggestion but inline expansion avoids breaking the chat view context.
 
@@ -244,7 +262,7 @@ Source: CONTEXT.md specifies sidebar section with expandable items, click to vie
 
 - Position: inside existing StatusBar component, appended after "{N} tools, {N} resources"
 - Separator: `mx-2 text-slate-300` — "|"
-- Badge: `inline-flex items-center gap-1 text-xs px-1.5 py-0.5 rounded`
+- Badge: `inline-flex items-center gap-1 text-xs px-1 py-0.5 rounded`
   - N/A state: `bg-slate-200 text-slate-500` — "Push: N/A"
   - Active state: `bg-green-100 text-green-700` — "Push: Active"
 - Detection: check for `push_notification` field in any MCP tool response; default to N/A
@@ -300,7 +318,7 @@ Source: CONTEXT.md specifies small badge in StatusBar.
 
 | State | Visual Treatment |
 |-------|-----------------|
-| Default | `bg-blue-600 text-white` |
+| Default | `bg-blue-600 text-white` — "Add Skill" |
 | Hover | `bg-blue-700` |
 | Disabled (empty input) | `opacity-50 cursor-not-allowed` |
 
@@ -336,19 +354,21 @@ Source: CONTEXT.md specifies small badge in StatusBar.
 | JSON button tooltip (toolbar) | "View last raw JSON" |
 | Copy button default | "Copy" |
 | Copy button feedback | "Copied!" |
-| Skills section header | "Skills" |
-| Skills empty state | "No skills assigned" |
+| My Skills section header | "My Skills" |
+| My Skills empty state | "No skills assigned" |
+| All Skills section header | "All Skills" |
+| All Skills empty state | "No skills available" |
 | Skills loading | "Loading skills..." |
-| Skills error (load) | "Failed to load skills" |
-| Skills error (remove) | "Failed to remove skill" |
+| Skills error (load) | "Failed to load skills -- retry" |
+| Skills error (remove) | "Failed to remove skill -- retry" |
 | Skills input placeholder | "Add skill..." |
-| Skills add button | "Add" |
+| Skills add button | "Add Skill" |
 | Resources section header | "Resources" |
 | Resource loading | "Loading..." |
-| Resource error | "Failed to load resource" |
+| Resource error | "Failed to load resource -- retry" |
 | Push status N/A | "Push: N/A" |
 | Push status active | "Push: Active" |
-| StatusBar separator | "|" (pipe character) |
+| StatusBar separator | "\|" (pipe character) |
 
 Destructive actions in Phase 3: **Remove skill** — no confirmation dialog. Removing a skill is low-cost (can immediately re-add). The `X` button on each tag provides sufficient intentionality. Matches the pattern of "low-cost reversible actions need no confirmation" established in Phase 1 (Disconnect).
 
@@ -367,6 +387,7 @@ Destructive actions in Phase 3: **Remove skill** — no confirmation dialog. Rem
 - Copy button status change announced via `aria-live="polite"` region
 - Focus rings on all interactive elements via `focus:ring-2`
 - JSON syntax highlighting colors meet WCAG AA contrast on `bg-slate-50` (violet-600: 5.2:1, emerald-600: 4.6:1, blue-600: 4.7:1, slate-500: 4.6:1)
+- Error retry links are keyboard-focusable `<button>` elements with `text-blue-600` styling
 
 ---
 
