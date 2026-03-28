@@ -2,10 +2,11 @@ import { useCallback } from 'react';
 import { McpProvider, useMcp } from './context/McpContext';
 import { useSSE } from './hooks/useSSE';
 import Sidebar from './components/Sidebar';
+import ChatPanel from './components/ChatPanel';
 import type { SSEStatus, Message } from './types/index';
 
 function AppContent() {
-  const { state, dispatch } = useMcp();
+  const { dispatch } = useMcp();
 
   const handleSSEEvent = useCallback((event: string, data: unknown) => {
     if (event === 'connection-status') {
@@ -39,16 +40,7 @@ function AppContent() {
       <div className="w-80 border-r border-slate-200 flex flex-col">
         <Sidebar />
       </div>
-      <div className="flex-1 flex flex-col min-w-0">
-        {(state.status !== 'connected' || state.activeConversation === null) && (
-          <div className="flex-1 flex items-center justify-center">
-            <div className="text-center">
-              <h1 className="text-lg font-semibold text-slate-400">MCP Chat</h1>
-              <p className="text-sm text-slate-400">Connect to an AgentDM server to get started</p>
-            </div>
-          </div>
-        )}
-      </div>
+      <ChatPanel />
     </div>
   );
 }
