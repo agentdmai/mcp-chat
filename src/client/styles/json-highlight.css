@@ -1,0 +1,4 @@
+.json-key { color: #7c3aed; }    /* violet-600 */
+.json-string { color: #059669; }  /* emerald-600 */
+.json-literal { color: #2563eb; } /* blue-600 for numbers/booleans */
+.json-null { color: #64748b; }    /* slate-500 */
