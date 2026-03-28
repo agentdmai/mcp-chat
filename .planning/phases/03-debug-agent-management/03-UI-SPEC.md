@@ -262,7 +262,7 @@ Source: CONTEXT.md specifies sidebar section with expandable items, click to vie
 
 - Position: inside existing StatusBar component, appended after "{N} tools, {N} resources"
 - Separator: `mx-2 text-slate-300` — "|"
-- Badge: `inline-flex items-center gap-1 text-xs px-1 py-0.5 rounded`
+- Badge: `inline-flex items-center gap-1 text-xs px-1 py-1 rounded`
   - N/A state: `bg-slate-200 text-slate-500` — "Push: N/A"
   - Active state: `bg-green-100 text-green-700` — "Push: Active"
 - Detection: check for `push_notification` field in any MCP tool response; default to N/A
