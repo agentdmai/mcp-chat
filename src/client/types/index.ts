@@ -12,6 +12,7 @@ export interface Message {
   status?: 'sending' | 'sent' | 'error';
   error?: string;
   timestamp: string;
+  requestId?: string;
 }
 
 export interface Channel {
@@ -35,6 +36,29 @@ export interface MessageStatusResult {
   moderation?: { moderated_at: string; reason: string | null; phrase: string | null };
 }
 
+// Phase 3: Debug & Agent Management types
+
+export interface Skill {
+  name: string;
+  description: string;
+  assigned_to_me: boolean;
+}
+
+export interface ResourceContent {
+  uri: string;
+  mimeType: string;
+  text: string;
+}
+
+export interface RequestLogEntry {
+  id: string;
+  timestamp: string;
+  tool: string;
+  request: { name: string; arguments: Record<string, unknown> };
+  response: unknown;
+  durationMs: number;
+}
+
 export interface McpState {
   // Phase 1
   status: ConnectionStatus;
@@ -50,6 +74,11 @@ export interface McpState {
   activeConversation: string | null;
   polling: boolean;
   agentAlias: string;
+  // Phase 3
+  skills: Skill[];
+  resourceUris: string[];
+  jsonDrawer: { open: boolean; requestId: string | null } | null;
+  pushStatus: 'unknown' | 'active';
 }
 
 export type McpAction =
@@ -68,4 +97,10 @@ export type McpAction =
   | { type: 'MESSAGE_SENT'; tempId: string; message: Message }
   | { type: 'MESSAGE_ERROR'; tempId: string; error: string }
   | { type: 'POLL_STATUS'; active: boolean }
-  | { type: 'SET_AGENT_ALIAS'; alias: string };
+  | { type: 'SET_AGENT_ALIAS'; alias: string }
+  // Phase 3
+  | { type: 'SET_SKILLS'; skills: Skill[] }
+  | { type: 'SET_RESOURCE_URIS'; uris: string[] }
+  | { type: 'OPEN_JSON_DRAWER'; requestId?: string }
+  | { type: 'CLOSE_JSON_DRAWER' }
+  | { type: 'SET_PUSH_STATUS'; status: 'unknown' | 'active' };

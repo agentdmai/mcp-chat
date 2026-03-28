@@ -14,6 +14,10 @@ const initialState: McpState = {
   activeConversation: null,
   polling: false,
   agentAlias: '',
+  skills: [],
+  resourceUris: [],
+  jsonDrawer: null,
+  pushStatus: 'unknown',
 };
 
 function getConversationKey(msg: Message): string {
@@ -43,6 +47,10 @@ function mcpReducer(state: McpState, action: McpAction): McpState {
         activeConversation: null,
         polling: false,
         agentAlias: '',
+        skills: [],
+        resourceUris: [],
+        jsonDrawer: null,
+        pushStatus: 'unknown',
       };
     case 'ERROR':
       return { ...state, status: 'error', error: action.error };
@@ -107,6 +115,17 @@ function mcpReducer(state: McpState, action: McpAction): McpState {
       return { ...state, polling: action.active };
     case 'SET_AGENT_ALIAS':
       return { ...state, agentAlias: action.alias };
+    // Phase 3
+    case 'SET_SKILLS':
+      return { ...state, skills: action.skills };
+    case 'SET_RESOURCE_URIS':
+      return { ...state, resourceUris: action.uris };
+    case 'OPEN_JSON_DRAWER':
+      return { ...state, jsonDrawer: { open: true, requestId: action.requestId || null } };
+    case 'CLOSE_JSON_DRAWER':
+      return { ...state, jsonDrawer: null };
+    case 'SET_PUSH_STATUS':
+      return { ...state, pushStatus: action.status };
     default:
       return state;
   }

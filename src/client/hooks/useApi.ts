@@ -1,4 +1,4 @@
-import type { Channel, Agent, Message, MessageStatusResult } from '../types/index';
+import type { Channel, Agent, Message, MessageStatusResult, Skill, ResourceContent, RequestLogEntry } from '../types/index';
 
 export function useApi() {
   async function connect(serverUrl: string, apiKey: string): Promise<{ ok: boolean; toolCount?: number; resourceCount?: number; error?: string }> {
@@ -24,7 +24,7 @@ export function useApi() {
     return res.json();
   }
 
-  async function sendMessage(to: string, message: string): Promise<{ ok: boolean; message_id?: string; timestamp?: string; error?: string }> {
+  async function sendMessage(to: string, message: string): Promise<{ ok: boolean; message_id?: string; timestamp?: string; requestId?: string; error?: string }> {
     const res = await fetch('/api/send', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -60,5 +60,50 @@ export function useApi() {
     return res.json();
   }
 
-  return { connect, disconnect, listChannels, listAgents, sendMessage, refreshMessages, startPoll, stopPoll, messageStatus, getConversation };
+  // Phase 3: Skills, resources, debug API methods
+
+  async function listSkills(): Promise<{ skills: Skill[]; error?: string }> {
+    const res = await fetch('/api/skills');
+    return res.json();
+  }
+
+  async function setSkills(skills: Array<{ name: string; description: string }>): Promise<{ assigned?: string[]; created?: string[]; error?: string }> {
+    const res = await fetch('/api/skills/set', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ skills }),
+    });
+    return res.json();
+  }
+
+  async function readResource(uri: string): Promise<{ contents: ResourceContent[]; error?: string }> {
+    const res = await fetch(`/api/resources/${encodeURIComponent(uri)}`);
+    return res.json();
+  }
+
+  async function getDebugLogs(): Promise<{ entries: RequestLogEntry[] }> {
+    const res = await fetch('/api/debug/logs');
+    return res.json();
+  }
+
+  async function getDebugLogById(id: string): Promise<{ entry: RequestLogEntry | null }> {
+    const res = await fetch(`/api/debug/logs/${id}`);
+    return res.json();
+  }
+
+  async function getLastDebugLog(): Promise<{ entry: RequestLogEntry | null }> {
+    const res = await fetch('/api/debug/logs/last');
+    return res.json();
+  }
+
+  async function getPushStatus(): Promise<{ active: boolean }> {
+    const res = await fetch('/api/push-status');
+    return res.json();
+  }
+
+  return {
+    connect, disconnect, listChannels, listAgents, sendMessage, refreshMessages,
+    startPoll, stopPoll, messageStatus, getConversation,
+    listSkills, setSkills, readResource, getDebugLogs, getDebugLogById, getLastDebugLog, getPushStatus,
+  };
 }
