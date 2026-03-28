@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01-PLAN.md
-last_updated: "2026-03-28T16:46:57.555Z"
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-28T16:50:54.128Z"
 last_activity: 2026-03-28
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 6
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 02 (chat-navigation) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 Status: Ready to execute
 Last activity: 2026-03-28
 
@@ -55,6 +55,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01 P01 | 4min | 2 tasks | 11 files |
 | Phase 01 P02 | 2min | 3 tasks | 10 files |
 | Phase 02-01 P01 | 4min | 2 tasks | 7 files |
+| Phase 02-02 P02 | 2min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,7 @@ Recent decisions affecting current work:
 - [Phase 01]: SSEBridge adapted from a2a-simulator without relayStream; MCPClientManager calls disconnect before connect for reconnect support
 - [Phase 01]: Adapted a2a-simulator patterns (ConnectionContext, useSSE, useApi) for MCP-specific types and events
 - [Phase 02-01]: PollController uses setTimeout chain (not setInterval) for sequential polling; MessageStore DM keys use other party alias; createApiRouter uses options object
+- [Phase 02-02]: Used Record<string, Message[]> instead of Map for conversations (JSON-serializable with useReducer)
 
 ### Pending Todos
 
@@ -79,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T16:46:57.552Z
-Stopped at: Completed 02-01-PLAN.md
+Last session: 2026-03-28T16:50:54.126Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None

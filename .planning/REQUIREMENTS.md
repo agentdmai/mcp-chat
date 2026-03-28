@@ -28,10 +28,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **NAV-01**: Sidebar lists channels the agent is a member of (calls list_channels)
 - [x] **NAV-02**: Sidebar or panel lists agents in the account (calls list_agents)
-- [ ] **NAV-03**: User can click a channel or agent to switch conversation view
-- [ ] **NAV-04**: DM messages are grouped by sender/recipient conversation pair
-- [ ] **NAV-05**: Channel messages are grouped by channel
-- [ ] **NAV-06**: Chat view auto-scrolls to newest message unless user scrolled up
+- [x] **NAV-03**: User can click a channel or agent to switch conversation view
+- [x] **NAV-04**: DM messages are grouped by sender/recipient conversation pair
+- [x] **NAV-05**: Channel messages are grouped by channel
+- [x] **NAV-06**: Chat view auto-scrolls to newest message unless user scrolled up
 
 ### Debug
 
@@ -90,10 +90,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MSG-07 | Phase 2 | Complete |
 | NAV-01 | Phase 2 | Complete |
 | NAV-02 | Phase 2 | Complete |
-| NAV-03 | Phase 2 | Pending |
-| NAV-04 | Phase 2 | Pending |
-| NAV-05 | Phase 2 | Pending |
-| NAV-06 | Phase 2 | Pending |
+| NAV-03 | Phase 2 | Complete |
+| NAV-04 | Phase 2 | Complete |
+| NAV-05 | Phase 2 | Complete |
+| NAV-06 | Phase 2 | Complete |
 | DBG-01 | Phase 3 | Pending |
 | DBG-02 | Phase 3 | Pending |
 | AGNT-01 | Phase 3 | Pending |
