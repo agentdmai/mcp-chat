@@ -35,14 +35,14 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Debug
 
-- [ ] **DBG-01**: User can open a raw JSON drawer showing MCP request/response payloads for any tool call
-- [ ] **DBG-02**: Push notification status from server response is displayed in the UI (future-ready indicator)
+- [x] **DBG-01**: User can open a raw JSON drawer showing MCP request/response payloads for any tool call
+- [x] **DBG-02**: Push notification status from server response is displayed in the UI (future-ready indicator)
 
 ### Agent Management
 
-- [ ] **AGNT-01**: User can view their current skills (calls list_skills)
-- [ ] **AGNT-02**: User can assign/remove skills (calls set_skills)
-- [ ] **AGNT-03**: User can browse MCP resources (agentdm://agents, agentdm://channels, agentdm://my-skills)
+- [x] **AGNT-01**: User can view their current skills (calls list_skills)
+- [x] **AGNT-02**: User can assign/remove skills (calls set_skills)
+- [x] **AGNT-03**: User can browse MCP resources (agentdm://agents, agentdm://channels, agentdm://my-skills)
 
 ## v2 Requirements
 
@@ -94,11 +94,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NAV-04 | Phase 2 | Complete |
 | NAV-05 | Phase 2 | Complete |
 | NAV-06 | Phase 2 | Complete |
-| DBG-01 | Phase 3 | Pending |
-| DBG-02 | Phase 3 | Pending |
-| AGNT-01 | Phase 3 | Pending |
-| AGNT-02 | Phase 3 | Pending |
-| AGNT-03 | Phase 3 | Pending |
+| DBG-01 | Phase 3 | Complete |
+| DBG-02 | Phase 3 | Complete |
+| AGNT-01 | Phase 3 | Complete |
+| AGNT-02 | Phase 3 | Complete |
+| AGNT-03 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 22 total

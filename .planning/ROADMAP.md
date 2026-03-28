@@ -63,7 +63,7 @@ Plans:
   4. Push notification status field from server responses is displayed in the UI (future-ready placeholder)
 **Plans:** 3 plans
 Plans:
-- [ ] 03-01-PLAN.md — Server types, request logger, MCPClient logging wrapper, API routes, client types/state/hooks
+- [x] 03-01-PLAN.md — Server types, request logger, MCPClient logging wrapper, API routes, client types/state/hooks
 - [ ] 03-02-PLAN.md — JSON drawer component, message/toolbar JSON buttons, push status badge
 - [ ] 03-03-PLAN.md — Skills management panel, resource browser, sidebar wiring
 **UI hint**: yes
