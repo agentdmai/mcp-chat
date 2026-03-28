@@ -27,7 +27,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. UI displays a live connection status indicator (connected, disconnected, error) that updates in real time via SSE
   3. User can disconnect and reconnect with different credentials without restarting the application
   4. MCP tool and resource discovery completes on successful connection (verified by console or status bar output)
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold + Express server + SSE bridge + MCP client + API routes
+- [ ] 01-02-PLAN.md — React UI shell + connection panel + status indicator + SSE integration
 **UI hint**: yes
 
 ### Phase 2: Chat + Navigation
@@ -62,6 +65,6 @@ Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation + MCP Connection | 0/TBD | Not started | - |
+| 1. Foundation + MCP Connection | 0/2 | Planning complete | - |
 | 2. Chat + Navigation | 0/TBD | Not started | - |
 | 3. Debug + Agent Management | 0/TBD | Not started | - |
