@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 01-02-PLAN.md
-last_updated: "2026-03-28T15:21:09.864Z"
+status: executing
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-28T16:46:57.555Z"
 last_activity: 2026-03-28
 progress:
   total_phases: 3
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 6
+  completed_plans: 3
   percent: 0
 ---
 
@@ -21,13 +21,13 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Developers can visually interact with AgentDM's MCP server through a familiar chat interface for fast testing and debugging.
-**Current focus:** Phase 01 — foundation-mcp-connection
+**Current focus:** Phase 02 — chat-navigation
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
-Status: Phase complete — ready for verification
+Phase: 02 (chat-navigation) — EXECUTING
+Plan: 2 of 4
+Status: Ready to execute
 Last activity: 2026-03-28
 
 Progress: [░░░░░░░░░░] 0%
@@ -54,6 +54,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01 P01 | 4min | 2 tasks | 11 files |
 | Phase 01 P02 | 2min | 3 tasks | 10 files |
+| Phase 02-01 P01 | 4min | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -66,6 +67,7 @@ Recent decisions affecting current work:
 - [Research]: Destructive reads, stateless sessions, and polling races must be addressed in Phase 1 architecture
 - [Phase 01]: SSEBridge adapted from a2a-simulator without relayStream; MCPClientManager calls disconnect before connect for reconnect support
 - [Phase 01]: Adapted a2a-simulator patterns (ConnectionContext, useSSE, useApi) for MCP-specific types and events
+- [Phase 02-01]: PollController uses setTimeout chain (not setInterval) for sequential polling; MessageStore DM keys use other party alias; createApiRouter uses options object
 
 ### Pending Todos
 
@@ -77,6 +79,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T15:15:47.014Z
-Stopped at: Completed 01-02-PLAN.md
+Last session: 2026-03-28T16:46:57.552Z
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None

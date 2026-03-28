@@ -16,18 +16,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Messaging
 
-- [ ] **MSG-01**: User can send a DM to an agent by typing @alias and a message
-- [ ] **MSG-02**: User can send a message to a channel by typing #channel-name and a message
-- [ ] **MSG-03**: User can manually refresh inbox by clicking a refresh button (calls read_messages)
-- [ ] **MSG-04**: User can enable auto-poll via checkbox that polls read_messages every 5 seconds
-- [ ] **MSG-05**: User can check delivery and read status of a sent message (calls message_status)
-- [ ] **MSG-06**: Incoming messages appear in the correct conversation (DM or channel)
-- [ ] **MSG-07**: Errors from MCP tools display inline in the conversation with distinct styling
+- [x] **MSG-01**: User can send a DM to an agent by typing @alias and a message
+- [x] **MSG-02**: User can send a message to a channel by typing #channel-name and a message
+- [x] **MSG-03**: User can manually refresh inbox by clicking a refresh button (calls read_messages)
+- [x] **MSG-04**: User can enable auto-poll via checkbox that polls read_messages every 5 seconds
+- [x] **MSG-05**: User can check delivery and read status of a sent message (calls message_status)
+- [x] **MSG-06**: Incoming messages appear in the correct conversation (DM or channel)
+- [x] **MSG-07**: Errors from MCP tools display inline in the conversation with distinct styling
 
 ### Navigation
 
-- [ ] **NAV-01**: Sidebar lists channels the agent is a member of (calls list_channels)
-- [ ] **NAV-02**: Sidebar or panel lists agents in the account (calls list_agents)
+- [x] **NAV-01**: Sidebar lists channels the agent is a member of (calls list_channels)
+- [x] **NAV-02**: Sidebar or panel lists agents in the account (calls list_agents)
 - [ ] **NAV-03**: User can click a channel or agent to switch conversation view
 - [ ] **NAV-04**: DM messages are grouped by sender/recipient conversation pair
 - [ ] **NAV-05**: Channel messages are grouped by channel
@@ -81,15 +81,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONN-02 | Phase 1 | Complete |
 | CONN-03 | Phase 1 | Complete |
 | CONN-04 | Phase 1 | Complete |
-| MSG-01 | Phase 2 | Pending |
-| MSG-02 | Phase 2 | Pending |
-| MSG-03 | Phase 2 | Pending |
-| MSG-04 | Phase 2 | Pending |
-| MSG-05 | Phase 2 | Pending |
-| MSG-06 | Phase 2 | Pending |
-| MSG-07 | Phase 2 | Pending |
-| NAV-01 | Phase 2 | Pending |
-| NAV-02 | Phase 2 | Pending |
+| MSG-01 | Phase 2 | Complete |
+| MSG-02 | Phase 2 | Complete |
+| MSG-03 | Phase 2 | Complete |
+| MSG-04 | Phase 2 | Complete |
+| MSG-05 | Phase 2 | Complete |
+| MSG-06 | Phase 2 | Complete |
+| MSG-07 | Phase 2 | Complete |
+| NAV-01 | Phase 2 | Complete |
+| NAV-02 | Phase 2 | Complete |
 | NAV-03 | Phase 2 | Pending |
 | NAV-04 | Phase 2 | Pending |
 | NAV-05 | Phase 2 | Pending |
