@@ -61,7 +61,11 @@ Plans:
   2. User can check delivery and read status of any sent message
   3. User can view current skills and assign/remove skills from a dedicated panel
   4. Push notification status field from server responses is displayed in the UI (future-ready placeholder)
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 03-01-PLAN.md — Server types, request logger, MCPClient logging wrapper, API routes, client types/state/hooks
+- [ ] 03-02-PLAN.md — JSON drawer component, message/toolbar JSON buttons, push status badge
+- [ ] 03-03-PLAN.md — Skills management panel, resource browser, sidebar wiring
 **UI hint**: yes
 
 ## Progress
@@ -72,5 +76,5 @@ Phases execute in numeric order: 1 -> 2 -> 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation + MCP Connection | 2/2 | Complete | 2026-03-28 |
-| 2. Chat + Navigation | 4/5 | Gap closure | - |
-| 3. Debug + Agent Management | 0/TBD | Not started | - |
+| 2. Chat + Navigation | 5/5 | Complete | 2026-03-28 |
+| 3. Debug + Agent Management | 0/3 | Planning complete | - |
