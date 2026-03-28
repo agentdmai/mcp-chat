@@ -3,7 +3,7 @@ import type { MCPClientManager } from './mcp-client.js';
 import type { SSEBridge } from './sse-bridge.js';
 import type { PollController } from './poll-controller.js';
 import type { MessageStore } from './message-store.js';
-import type { Channel, Agent, StoredMessage, MessageStatusResult } from './types.js';
+import type { Channel, Agent, StoredMessage, MessageStatusResult, Skill, SetSkillsResponse } from './types.js';
 import { parseToolResult, parseSingleResult } from './tool-parser.js';
 
 interface ApiRouterOptions {
@@ -105,7 +105,7 @@ export function createApiRouter({ mcpClient, sseBridge, pollController, messageS
         messageStore.addSentMessage(sentMsg, to);
       }
 
-      res.json({ ok: true, message_id: data?.message_id, timestamp: data?.timestamp });
+      res.json({ ok: true, message_id: data?.message_id, timestamp: data?.timestamp, requestId: mcpClient.lastLogId });
     } catch (err) {
       res.status(500).json({ error: (err as Error).message });
     }
@@ -214,6 +214,91 @@ export function createApiRouter({ mcpClient, sseBridge, pollController, messageS
   router.get('/api/conversations/:key', (req, res) => {
     const key = decodeURIComponent(req.params.key);
     res.json({ messages: messageStore.getConversation(key) });
+  });
+
+  // --- Phase 3: Debug & Agent Management routes ---
+
+  // List skills
+  router.get('/api/skills', async (_req, res) => {
+    if (!mcpClient.isConnected) {
+      res.status(400).json({ error: 'Not connected' });
+      return;
+    }
+    try {
+      const result = await mcpClient.listSkills();
+      const { data, error, isEmpty } = parseToolResult<Skill>(result);
+
+      if (error) {
+        res.status(400).json({ error: error.error.message });
+        return;
+      }
+
+      res.json({ skills: isEmpty ? [] : (data || []) });
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  });
+
+  // Set skills
+  router.post('/api/skills/set', async (req, res) => {
+    if (!mcpClient.isConnected) {
+      res.status(400).json({ error: 'Not connected' });
+      return;
+    }
+    try {
+      const { skills } = req.body as { skills: Array<{ name: string; description: string }> };
+      if (!skills || !Array.isArray(skills)) {
+        res.status(400).json({ error: 'skills array is required' });
+        return;
+      }
+
+      const result = await mcpClient.setSkills(skills);
+      const { data, error } = parseSingleResult<SetSkillsResponse>(result);
+
+      if (error) {
+        res.status(400).json({ error: error.error.message });
+        return;
+      }
+
+      res.json(data);
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  });
+
+  // Read a resource by URI
+  router.get('/api/resources/:uri', async (req, res) => {
+    if (!mcpClient.isConnected) {
+      res.status(400).json({ error: 'Not connected' });
+      return;
+    }
+    try {
+      const uri = decodeURIComponent(req.params.uri);
+      const result = await mcpClient.readResource(uri) as { contents: unknown };
+      res.json({ contents: result.contents });
+    } catch (err) {
+      res.status(500).json({ error: (err as Error).message });
+    }
+  });
+
+  // Debug logs - get all entries
+  router.get('/api/debug/logs', (_req, res) => {
+    res.json({ entries: mcpClient.logger.getAll() });
+  });
+
+  // Debug logs - get last entry
+  router.get('/api/debug/logs/last', (_req, res) => {
+    res.json({ entry: mcpClient.logger.getLast() || null });
+  });
+
+  // Debug logs - get entry by ID
+  router.get('/api/debug/logs/:id', (req, res) => {
+    res.json({ entry: mcpClient.logger.getById(req.params.id) || null });
+  });
+
+  // Push notification status
+  router.get('/api/push-status', (_req, res) => {
+    res.json({ active: mcpClient.hasPushNotification });
   });
 
   return router;

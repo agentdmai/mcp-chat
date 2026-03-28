@@ -75,3 +75,31 @@ export interface CallToolResult {
 export interface GridError {
   error: { code: string; message: string };
 }
+
+// Phase 3: Debug & Agent Management types
+
+export interface Skill {
+  name: string;
+  description: string;
+  assigned_to_me: boolean;
+}
+
+export interface SetSkillsResponse {
+  assigned: string[];
+  created: string[];
+}
+
+export interface ResourceContent {
+  uri: string;
+  mimeType: string;
+  text: string;
+}
+
+export interface RequestLogEntry {
+  id: string;
+  timestamp: string;
+  tool: string;
+  request: { name: string; arguments: Record<string, unknown> };
+  response: unknown;
+  durationMs: number;
+}
