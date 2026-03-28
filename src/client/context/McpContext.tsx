@@ -1,5 +1,5 @@
 import { createContext, useContext, useReducer, type ReactNode, type Dispatch } from 'react';
-import type { McpState, McpAction } from '../types/index';
+import type { McpState, McpAction, Message } from '../types/index';
 
 const initialState: McpState = {
   status: 'disconnected',
@@ -8,7 +8,20 @@ const initialState: McpState = {
   toolCount: 0,
   resourceCount: 0,
   error: null,
+  channels: [],
+  agents: [],
+  conversations: {},
+  activeConversation: null,
+  polling: false,
+  agentAlias: '',
 };
+
+function getConversationKey(msg: Message): string {
+  if (msg.channel === 'direct') {
+    return `dm:${msg.user}`;
+  }
+  return `channel:${msg.channel}`;
+}
 
 function mcpReducer(state: McpState, action: McpAction): McpState {
   switch (action.type) {
@@ -17,7 +30,20 @@ function mcpReducer(state: McpState, action: McpAction): McpState {
     case 'CONNECTED':
       return { ...state, status: 'connected', toolCount: action.toolCount, resourceCount: action.resourceCount, error: null };
     case 'DISCONNECTED':
-      return { ...state, status: 'disconnected', serverUrl: '', toolCount: 0, resourceCount: 0, error: null };
+      return {
+        ...state,
+        status: 'disconnected',
+        serverUrl: '',
+        toolCount: 0,
+        resourceCount: 0,
+        error: null,
+        channels: [],
+        agents: [],
+        conversations: {},
+        activeConversation: null,
+        polling: false,
+        agentAlias: '',
+      };
     case 'ERROR':
       return { ...state, status: 'error', error: action.error };
     case 'SSE_RECONNECTING':
@@ -26,6 +52,61 @@ function mcpReducer(state: McpState, action: McpAction): McpState {
       return { ...state, sseStatus: 'connected' };
     case 'SSE_FAILED':
       return { ...state, sseStatus: 'failed' };
+    case 'SET_CHANNELS':
+      return { ...state, channels: action.channels };
+    case 'SET_AGENTS':
+      return { ...state, agents: action.agents };
+    case 'SET_ACTIVE_CONVERSATION':
+      return { ...state, activeConversation: action.key };
+    case 'NEW_MESSAGES': {
+      const updated = { ...state.conversations };
+      for (const msg of action.messages) {
+        const key = getConversationKey(msg);
+        const existing = updated[key] || [];
+        if (!existing.some((m) => m.message_id === msg.message_id)) {
+          updated[key] = [...existing, msg];
+        }
+      }
+      return { ...state, conversations: updated };
+    }
+    case 'MESSAGE_SENDING': {
+      const key = action.conversationKey;
+      const existing = state.conversations[key] || [];
+      return {
+        ...state,
+        conversations: { ...state.conversations, [key]: [...existing, action.message] },
+      };
+    }
+    case 'MESSAGE_SENT': {
+      const updated = { ...state.conversations };
+      for (const key of Object.keys(updated)) {
+        const idx = updated[key].findIndex((m) => m.message_id === action.tempId);
+        if (idx !== -1) {
+          const copy = [...updated[key]];
+          copy[idx] = action.message;
+          updated[key] = copy;
+          break;
+        }
+      }
+      return { ...state, conversations: updated };
+    }
+    case 'MESSAGE_ERROR': {
+      const updated = { ...state.conversations };
+      for (const key of Object.keys(updated)) {
+        const idx = updated[key].findIndex((m) => m.message_id === action.tempId);
+        if (idx !== -1) {
+          const copy = [...updated[key]];
+          copy[idx] = { ...copy[idx], status: 'error', error: action.error };
+          updated[key] = copy;
+          break;
+        }
+      }
+      return { ...state, conversations: updated };
+    }
+    case 'POLL_STATUS':
+      return { ...state, polling: action.active };
+    case 'SET_AGENT_ALIAS':
+      return { ...state, agentAlias: action.alias };
     default:
       return state;
   }

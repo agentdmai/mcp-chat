@@ -30,6 +30,18 @@ export function useSSE(url: string, onEvent: SSEEventHandler, onStatus?: SSEStat
         onEventRef.current('connection-status', JSON.parse(e.data));
       });
 
+      es.addEventListener('new-messages', (e) => {
+        onEventRef.current('new-messages', JSON.parse(e.data));
+      });
+
+      es.addEventListener('poll-status', (e) => {
+        onEventRef.current('poll-status', JSON.parse(e.data));
+      });
+
+      es.addEventListener('poll-error', (e) => {
+        onEventRef.current('poll-error', JSON.parse(e.data));
+      });
+
       es.addEventListener('heartbeat', () => {
         retryCount = 0;
       });
