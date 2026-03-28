@@ -193,8 +193,8 @@ export default function ChatPanel() {
       <div className="flex-1 flex flex-col min-w-0">
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-lg font-semibold text-slate-400">MCP Chat</h1>
-            <p className="text-sm text-slate-400">Connect to an AgentDM server to get started</p>
+            <h1 className="text-lg font-semibold text-muted-foreground">MCP Chat</h1>
+            <p className="text-sm text-muted-foreground">Connect to an AgentDM server to get started</p>
           </div>
         </div>
         <MessageInput
@@ -211,8 +211,8 @@ export default function ChatPanel() {
       <div className="flex-1 flex flex-col min-w-0">
         <div className="flex-1 flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-lg font-semibold text-slate-400">Select a conversation</h1>
-            <p className="text-sm text-slate-400">Choose a channel or agent from the sidebar to start messaging</p>
+            <h1 className="text-lg font-semibold text-muted-foreground">Select a conversation</h1>
+            <p className="text-sm text-muted-foreground">Choose a channel or agent from the sidebar to start messaging</p>
           </div>
         </div>
         <MessageInput
@@ -245,8 +245,8 @@ export default function ChatPanel() {
         {messages.length === 0 ? (
           <div className="flex-1 flex items-center justify-center h-full">
             <div className="text-center">
-              <h2 className="text-lg font-semibold text-slate-400">No messages yet</h2>
-              <p className="text-sm text-slate-400">Send a message to start the conversation</p>
+              <h2 className="text-lg font-semibold text-muted-foreground">No messages yet</h2>
+              <p className="text-sm text-muted-foreground">Send a message to start the conversation</p>
             </div>
           </div>
         ) : (

@@ -75,19 +75,19 @@ export default function SkillsPanel() {
   return (
     <div>
       {/* My Skills section */}
-      <div className="border-t border-slate-200 my-2" />
-      <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">My Skills</div>
+      <div className="border-t border-border my-2" />
+      <div className="px-4 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">My Skills</div>
 
-      {loading && <p className="text-xs text-slate-400 animate-pulse px-4">Loading skills...</p>}
+      {loading && <p className="text-xs text-muted-foreground animate-pulse px-4">Loading skills...</p>}
       {error && (
-        <p className="text-xs text-red-500 px-4">
+        <p className="text-xs text-destructive px-4">
           {error} &mdash;{' '}
-          <button className="text-blue-600 hover:text-blue-700 underline" onClick={fetchSkills}>retry</button>
+          <button className="text-primary hover:text-primary/80 underline" onClick={fetchSkills}>retry</button>
         </p>
       )}
 
       {!loading && !error && mySkills.length === 0 && (
-        <p className="text-xs text-slate-400 italic px-4">No skills assigned</p>
+        <p className="text-xs text-muted-foreground italic px-4">No skills assigned</p>
       )}
 
       {mySkills.length > 0 && (
@@ -95,11 +95,11 @@ export default function SkillsPanel() {
           {mySkills.map(skill => (
             <span
               key={skill.name}
-              className={`inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-xs px-2 py-1 rounded-md ${saving ? 'opacity-50' : ''}`}
+              className={`inline-flex items-center gap-1 bg-secondary text-secondary-foreground text-xs px-2 py-1 rounded-md ${saving ? 'opacity-50' : ''}`}
             >
               {skill.name}
               <button
-                className="text-slate-400 hover:text-red-500 transition-colors"
+                className="text-muted-foreground hover:text-destructive transition-colors"
                 aria-label={`Remove skill ${skill.name}`}
                 onClick={() => handleRemove(skill.name)}
                 disabled={saving}
@@ -112,16 +112,16 @@ export default function SkillsPanel() {
       )}
 
       {removeError && (
-        <p className="text-xs text-red-500 px-4 mt-1">
+        <p className="text-xs text-destructive px-4 mt-1">
           {removeError} &mdash;{' '}
-          <button className="text-blue-600 hover:text-blue-700 underline" onClick={fetchSkills}>retry</button>
+          <button className="text-primary hover:text-primary/80 underline" onClick={fetchSkills}>retry</button>
         </p>
       )}
 
       {/* Add skill input */}
       <div className="flex items-center gap-2 px-4 mt-2">
         <input
-          className="flex-1 text-xs px-2 py-1 border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          className="flex-1 text-xs px-2 py-1 border border-border rounded-md bg-background focus:ring-2 focus:ring-ring focus:border-ring"
           placeholder="Add skill..."
           value={skillName}
           onChange={e => setSkillName(e.target.value)}
@@ -129,7 +129,7 @@ export default function SkillsPanel() {
           disabled={saving}
         />
         <button
-          className="text-xs font-medium text-white bg-blue-600 px-3 py-1 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="text-xs font-medium text-primary-foreground bg-primary px-3 py-1 rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
           onClick={handleAdd}
           disabled={!skillName.trim() || saving}
         >
@@ -138,16 +138,16 @@ export default function SkillsPanel() {
       </div>
 
       {/* All Skills section */}
-      <div className="border-t border-slate-200 my-2" />
-      <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">All Skills</div>
+      <div className="border-t border-border my-2" />
+      <div className="px-4 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">All Skills</div>
 
       {allSkills.length === 0 && !loading && (
-        <p className="text-xs text-slate-400 italic px-4">No skills available</p>
+        <p className="text-xs text-muted-foreground italic px-4">No skills available</p>
       )}
 
       <div className="px-4 flex flex-col">
         {allSkills.map(skill => (
-          <span key={skill.name} className="text-xs text-slate-600 py-1 px-2">{skill.name}</span>
+          <span key={skill.name} className="text-xs text-muted-foreground py-1 px-2">{skill.name}</span>
         ))}
       </div>
     </div>

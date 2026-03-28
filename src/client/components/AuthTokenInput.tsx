@@ -18,15 +18,15 @@ export default function AuthTokenInput({ value, onChange, disabled }: AuthTokenI
         onChange={(e) => onChange(e.target.value)}
         readOnly={disabled}
         placeholder="API key (adm_...)"
-        className={`w-full px-3 py-2 pr-10 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-slate-900 ${
-          disabled ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : ''
+        className={`w-full px-3 py-2 pr-10 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground ${
+          disabled ? 'bg-secondary text-muted-foreground cursor-not-allowed' : ''
         }`}
       />
       <button
         type="button"
         onClick={() => setVisible(!visible)}
         aria-label={visible ? 'Hide API key' : 'Show API key'}
-        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600"
+        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground"
       >
         {visible ? <EyeOff size={16} /> : <Eye size={16} />}
       </button>

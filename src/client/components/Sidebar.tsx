@@ -6,6 +6,7 @@ import ChannelList from './ChannelList';
 import AgentList from './AgentList';
 import SkillsPanel from './SkillsPanel';
 import ResourceBrowser from './ResourceBrowser';
+import ThemeToggle from './ThemeToggle';
 
 export default function Sidebar() {
   const { state, dispatch } = useMcp();
@@ -52,21 +53,25 @@ export default function Sidebar() {
 
   return (
     <>
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border">
+        <span className="text-sm font-semibold text-foreground">MCP Chat</span>
+        <ThemeToggle />
+      </div>
       <ConfigPanel />
       {state.status === 'connected' && (
         <div className="flex-1 overflow-y-auto">
           {loading ? (
-            <p className="px-4 py-2 text-xs text-slate-400 animate-pulse">Loading...</p>
+            <p className="px-4 py-2 text-xs text-muted-foreground animate-pulse">Loading...</p>
           ) : (
             <>
               {channelError ? (
-                <p className="text-xs text-red-500 px-4">{channelError}</p>
+                <p className="text-xs text-destructive px-4">{channelError}</p>
               ) : (
                 <ChannelList channels={state.channels} activeKey={state.activeConversation} onSelect={handleSelect} />
               )}
-              <div className="border-t border-slate-200 my-2" />
+              <div className="border-t border-border my-2" />
               {agentError ? (
-                <p className="text-xs text-red-500 px-4">{agentError}</p>
+                <p className="text-xs text-destructive px-4">{agentError}</p>
               ) : (
                 <AgentList agents={state.agents} activeKey={state.activeConversation} onSelect={handleSelect} />
               )}

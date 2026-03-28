@@ -36,13 +36,13 @@ export default function MessageStatusPopup({ status, loading, error, onClose }: 
   return (
     <div
       ref={popupRef}
-      className="absolute right-0 top-full mt-1 bg-white border border-slate-200 rounded-lg shadow-lg p-4 z-50 w-72"
+      className="absolute right-0 top-full mt-1 bg-background border border-border rounded-lg shadow-lg p-4 z-50 w-72"
     >
       <div className="flex items-center justify-between mb-2">
-        <h3 className="text-sm font-semibold text-slate-900">Message Status</h3>
+        <h3 className="text-sm font-semibold text-foreground">Message Status</h3>
         <button
           onClick={onClose}
-          className="text-slate-400 hover:text-slate-600"
+          className="text-muted-foreground hover:text-foreground"
           aria-label="Close status popup"
         >
           <X size={14} />
@@ -50,30 +50,30 @@ export default function MessageStatusPopup({ status, loading, error, onClose }: 
       </div>
 
       {loading && (
-        <p className="text-sm text-slate-500 animate-pulse">Loading status...</p>
+        <p className="text-sm text-muted-foreground animate-pulse">Loading status...</p>
       )}
 
       {error && (
-        <p className="text-sm text-red-500">{error}</p>
+        <p className="text-sm text-destructive">{error}</p>
       )}
 
       {status && !loading && (
         <div className="space-y-1.5">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-muted-foreground">
             Sent: {formatTimestamp(status.sent_at)}
           </p>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-muted-foreground">
             To: {status.recipient}
           </p>
 
           <div>
-            <p className="text-xs font-medium text-slate-700 mt-2 mb-1">Read by</p>
+            <p className="text-xs font-medium text-secondary-foreground mt-2 mb-1">Read by</p>
             {status.read_by.length === 0 ? (
-              <p className="text-xs text-slate-400 italic">Not yet read</p>
+              <p className="text-xs text-muted-foreground italic">Not yet read</p>
             ) : (
               <ul className="space-y-0.5">
                 {status.read_by.map((reader) => (
-                  <li key={reader.alias} className="text-xs text-slate-600">
+                  <li key={reader.alias} className="text-xs text-muted-foreground">
                     {reader.alias} read at {formatTimestamp(reader.read_at)}
                   </li>
                 ))}

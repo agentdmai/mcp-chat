@@ -54,8 +54,8 @@ function AppContent() {
   useSSE('/api/events', handleSSEEvent, handleSSEStatus);
 
   return (
-    <div className="flex h-screen bg-white">
-      <div className="w-80 border-r border-slate-200 flex flex-col">
+    <div className="flex h-screen bg-background text-foreground">
+      <div className="w-80 border-r border-border flex flex-col bg-card">
         <Sidebar />
       </div>
       <ChatPanel />

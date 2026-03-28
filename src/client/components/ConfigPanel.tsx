@@ -38,7 +38,7 @@ export default function ConfigPanel() {
   return (
     <div className="p-6 flex flex-col overflow-y-auto">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-slate-900">Connection</h2>
+        <h2 className="text-lg font-semibold text-foreground">Connection</h2>
         <ConnectionStatus status={state.status} />
       </div>
 
@@ -49,8 +49,8 @@ export default function ConfigPanel() {
           onChange={(e) => setServerUrl(e.target.value)}
           readOnly={isConnected}
           placeholder="Server URL"
-          className={`w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-slate-900 ${
-            isConnected ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : ''
+          className={`w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground ${
+            isConnected ? 'bg-secondary text-muted-foreground cursor-not-allowed' : ''
           }`}
         />
 
@@ -66,13 +66,13 @@ export default function ConfigPanel() {
           onChange={(e) => setAgentAlias(e.target.value)}
           readOnly={isConnected}
           placeholder="Agent alias"
-          className={`w-full px-3 py-2 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-slate-900 ${
-            isConnected ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : ''
+          className={`w-full px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground ${
+            isConnected ? 'bg-secondary text-muted-foreground cursor-not-allowed' : ''
           }`}
         />
 
         {state.error && (
-          <p className="text-sm text-red-600">
+          <p className="text-sm text-destructive">
             {state.error}
           </p>
         )}
@@ -80,7 +80,7 @@ export default function ConfigPanel() {
         {isConnected ? (
           <button
             onClick={handleDisconnect}
-            className="w-full px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="w-full px-4 py-2 text-sm font-medium text-primary-foreground bg-destructive rounded-md hover:bg-destructive/90 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             Disconnect
           </button>
@@ -88,7 +88,7 @@ export default function ConfigPanel() {
           <button
             onClick={handleConnect}
             disabled={isConnecting || !serverUrl.trim()}
-            className="w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-4 py-2 text-sm font-medium text-primary-foreground bg-primary rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isConnecting ? 'Connecting...' : 'Connect'}
           </button>

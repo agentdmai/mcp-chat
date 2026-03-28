@@ -52,7 +52,7 @@ export default function MessageInput({ activeConversation, isConnected, onSend }
   }
 
   return (
-    <div className="border-t border-slate-200 bg-slate-50">
+    <div className="border-t border-border bg-secondary">
       <div className="flex items-end gap-2 p-4">
         <textarea
           ref={textareaRef}
@@ -63,12 +63,12 @@ export default function MessageInput({ activeConversation, isConnected, onSend }
           disabled={isDisabled}
           placeholder={getPlaceholder()}
           aria-label="Message input"
-          className="flex-1 resize-none rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 max-h-[6rem] overflow-y-auto disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 resize-none rounded-lg border border-border bg-background text-foreground px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring max-h-[6rem] overflow-y-auto disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <button
           onClick={handleSend}
           disabled={!text.trim() || isDisabled}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Send
         </button>

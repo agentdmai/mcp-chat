@@ -51,22 +51,22 @@ export default function JsonDrawer({ entry, loading, onClose }: JsonDrawerProps)
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-black/20"
+        className="fixed inset-0 z-40 bg-black/50"
         onClick={onClose}
       />
 
       {/* Panel */}
       <div
-        className={`fixed right-0 top-0 bottom-0 w-[480px] z-50 bg-white border-l border-slate-200 shadow-xl overflow-y-auto transition-transform duration-200 ease-out ${
+        className={`fixed right-0 top-0 bottom-0 w-[480px] z-50 bg-card border-l border-border shadow-xl overflow-y-auto transition-transform duration-200 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-slate-200">
-          <h2 className="text-lg font-semibold text-slate-900">Raw JSON</h2>
+        <div className="flex items-center justify-between p-4 border-b border-border">
+          <h2 className="text-lg font-semibold text-foreground">Raw JSON</h2>
           <button
             onClick={onClose}
-            className="p-1 rounded hover:bg-slate-100 text-slate-400 hover:text-slate-600"
+            className="p-1 rounded hover:bg-secondary text-muted-foreground hover:text-foreground"
             aria-label="Close JSON drawer"
           >
             <X size={20} />
@@ -75,18 +75,18 @@ export default function JsonDrawer({ entry, loading, onClose }: JsonDrawerProps)
 
         {loading ? (
           <div className="flex items-center justify-center h-32">
-            <span className="text-sm text-slate-400 animate-pulse">Loading...</span>
+            <span className="text-sm text-muted-foreground animate-pulse">Loading...</span>
           </div>
         ) : entry ? (
           <div className="p-4 space-y-6">
             {/* Request section */}
             <div>
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium text-slate-500">Request</h3>
+                <h3 className="text-sm font-medium text-muted-foreground">Request</h3>
                 <button
                   onClick={() => handleCopy('request')}
                   className={`text-xs cursor-pointer ${
-                    copiedSection === 'request' ? 'text-green-600' : 'text-blue-600 hover:text-blue-700'
+                    copiedSection === 'request' ? 'text-green-600' : 'text-primary hover:text-primary/80'
                   }`}
                 >
                   <span aria-live="polite">
@@ -95,25 +95,25 @@ export default function JsonDrawer({ entry, loading, onClose }: JsonDrawerProps)
                 </button>
               </div>
               {requestJson ? (
-                <pre className="bg-slate-50 rounded-lg p-4 mt-2 overflow-x-auto border border-slate-200">
+                <pre className="bg-[#0d1117] rounded-lg p-4 mt-2 overflow-x-auto border border-border">
                   <code
-                    className="font-mono text-[13px] leading-relaxed text-slate-800"
+                    className="font-mono text-[13px] leading-relaxed text-slate-300"
                     dangerouslySetInnerHTML={{ __html: highlightJson(requestJson) }}
                   />
                 </pre>
               ) : (
-                <p className="text-sm text-slate-400 italic mt-2">No request data captured</p>
+                <p className="text-sm text-muted-foreground italic mt-2">No request data captured</p>
               )}
             </div>
 
             {/* Response section */}
             <div>
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium text-slate-500">Response</h3>
+                <h3 className="text-sm font-medium text-muted-foreground">Response</h3>
                 <button
                   onClick={() => handleCopy('response')}
                   className={`text-xs cursor-pointer ${
-                    copiedSection === 'response' ? 'text-green-600' : 'text-blue-600 hover:text-blue-700'
+                    copiedSection === 'response' ? 'text-green-600' : 'text-primary hover:text-primary/80'
                   }`}
                 >
                   <span aria-live="polite">
@@ -122,14 +122,14 @@ export default function JsonDrawer({ entry, loading, onClose }: JsonDrawerProps)
                 </button>
               </div>
               {responseJson ? (
-                <pre className="bg-slate-50 rounded-lg p-4 mt-2 overflow-x-auto border border-slate-200">
+                <pre className="bg-[#0d1117] rounded-lg p-4 mt-2 overflow-x-auto border border-border">
                   <code
-                    className="font-mono text-[13px] leading-relaxed text-slate-800"
+                    className="font-mono text-[13px] leading-relaxed text-slate-300"
                     dangerouslySetInnerHTML={{ __html: highlightJson(responseJson) }}
                   />
                 </pre>
               ) : (
-                <p className="text-sm text-slate-400 italic mt-2">No response data captured</p>
+                <p className="text-sm text-muted-foreground italic mt-2">No response data captured</p>
               )}
             </div>
           </div>

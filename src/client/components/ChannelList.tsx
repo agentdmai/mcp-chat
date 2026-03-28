@@ -9,9 +9,9 @@ interface ChannelListProps {
 export default function ChannelList({ channels, activeKey, onSelect }: ChannelListProps) {
   return (
     <div>
-      <h3 className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">Channels</h3>
+      <h3 className="px-4 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Channels</h3>
       {channels.length === 0 ? (
-        <p className="px-4 py-2 text-xs text-slate-400 italic">No channels</p>
+        <p className="px-4 py-2 text-xs text-muted-foreground italic">No channels</p>
       ) : (
         channels.map((ch) => {
           const key = `channel:${ch.name}`;
@@ -21,10 +21,10 @@ export default function ChannelList({ channels, activeKey, onSelect }: ChannelLi
               key={ch.name}
               onClick={() => onSelect(key)}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex items-center gap-2 px-4 py-1.5 text-sm cursor-pointer hover:bg-slate-50 rounded-r-md w-full text-left ${
+              className={`flex items-center gap-2 px-4 py-1.5 text-sm cursor-pointer hover:bg-accent rounded-r-md w-full text-left ${
                 isActive
-                  ? 'bg-blue-50 text-blue-700 border-l-2 border-blue-600'
-                  : 'text-slate-700'
+                  ? 'bg-brand-50 dark:bg-brand-950/30 text-primary border-l-2 border-primary'
+                  : 'text-secondary-foreground'
               }`}
             >
               {ch.name}

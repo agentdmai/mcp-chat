@@ -9,14 +9,14 @@ export default function StatusBar({ toolCount, resourceCount, pushStatus }: Stat
 
   return (
     <div className="px-6 py-2">
-      <span className="text-xs text-slate-500">
+      <span className="text-xs text-muted-foreground">
         {toolCount} tools, {resourceCount} resources
       </span>
-      <span className="mx-2 text-slate-300">|</span>
+      <span className="mx-2 text-border">|</span>
       {pushStatus === 'active' ? (
-        <span className="inline-flex items-center gap-1 text-xs px-1 py-1 rounded bg-green-100 text-green-700">Push: Active</span>
+        <span className="inline-flex items-center gap-1 text-xs px-1 py-1 rounded bg-brand-50 dark:bg-brand-950/30 text-brand-500">Push: Active</span>
       ) : (
-        <span className="inline-flex items-center gap-1 text-xs px-1 py-1 rounded bg-slate-200 text-slate-500">Push: N/A</span>
+        <span className="inline-flex items-center gap-1 text-xs px-1 py-1 rounded bg-muted text-muted-foreground">Push: N/A</span>
       )}
     </div>
   );

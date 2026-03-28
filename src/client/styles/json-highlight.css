@@ -1,4 +1,9 @@
-.json-key { color: #7c3aed; }    /* violet-600 */
-.json-string { color: #059669; }  /* emerald-600 */
-.json-literal { color: #2563eb; } /* blue-600 for numbers/booleans */
-.json-null { color: #64748b; }    /* slate-500 */
+.json-key { color: #195f42; }
+.json-string { color: #1f7751; }
+.json-literal { color: #2f9466; }
+.json-null { color: #737373; }
+
+.dark .json-key { color: #84cba8; }
+.dark .json-string { color: #51af83; }
+.dark .json-literal { color: #b5e1c9; }
+.dark .json-null { color: #a3a3a3; }

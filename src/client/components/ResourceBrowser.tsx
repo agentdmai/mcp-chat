@@ -15,11 +15,11 @@ function highlightJson(json: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
   return escaped
-    .replace(/&quot;([^&]+)&quot;:/g, '"<span class="text-purple-600">$1</span>":')
-    .replace(/"([^"]+)":/g, '"<span class="text-purple-600">$1</span>":')
-    .replace(/: "([^"]*)"(,?)/g, ': "<span class="text-green-600">$1</span>"$2')
-    .replace(/: (\d+\.?\d*)(,?)/g, ': <span class="text-blue-600">$1</span>$2')
-    .replace(/: (true|false|null)(,?)/g, ': <span class="text-amber-600">$1</span>$2');
+    .replace(/&quot;([^&]+)&quot;:/g, '"<span class="text-purple-400">$1</span>":')
+    .replace(/"([^"]+)":/g, '"<span class="text-purple-400">$1</span>":')
+    .replace(/: "([^"]*)"(,?)/g, ': "<span class="text-green-400">$1</span>"$2')
+    .replace(/: (\d+\.?\d*)(,?)/g, ': <span class="text-blue-400">$1</span>$2')
+    .replace(/: (true|false|null)(,?)/g, ': <span class="text-amber-400">$1</span>$2');
 }
 
 export default function ResourceBrowser() {
@@ -53,12 +53,12 @@ export default function ResourceBrowser() {
 
   return (
     <div>
-      <div className="border-t border-slate-200 my-2" />
-      <div className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">Resources</div>
+      <div className="border-t border-border my-2" />
+      <div className="px-4 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Resources</div>
       {RESOURCE_URIS.map(uri => (
         <div key={uri}>
           <button
-            className="flex items-center gap-2 px-4 py-1 text-sm text-slate-700 cursor-pointer hover:bg-slate-50 w-full text-left"
+            className="flex items-center gap-2 px-4 py-1 text-sm text-secondary-foreground cursor-pointer hover:bg-accent w-full text-left"
             onClick={() => toggle(uri)}
             aria-expanded={!!expanded[uri]}
           >
@@ -66,24 +66,24 @@ export default function ResourceBrowser() {
               size={14}
               className={`transition-transform duration-150 ${expanded[uri] ? 'rotate-90' : ''}`}
             />
-            <span className="font-mono text-xs text-slate-500">{displayName(uri)}</span>
+            <span className="font-mono text-xs text-muted-foreground">{displayName(uri)}</span>
           </button>
           {expanded[uri] && (
             <div className="px-4 py-2 ml-4">
-              {loading[uri] && <p className="text-xs text-slate-400 animate-pulse">Loading...</p>}
+              {loading[uri] && <p className="text-xs text-muted-foreground animate-pulse">Loading...</p>}
               {errors[uri] && (
-                <p className="text-xs text-red-500">
+                <p className="text-xs text-destructive">
                   {errors[uri]} &mdash;{' '}
-                  <button className="text-blue-600 hover:text-blue-700 underline" onClick={() => fetchResource(uri)}>
+                  <button className="text-primary hover:text-primary/80 underline" onClick={() => fetchResource(uri)}>
                     retry
                   </button>
                 </p>
               )}
               {content[uri] && (
-                <div className="bg-slate-50 rounded-lg p-3 overflow-x-auto border border-slate-200">
+                <div className="bg-[#0d1117] rounded-lg p-3 overflow-x-auto border border-border">
                   <pre>
                     <code
-                      className="font-mono text-[13px] leading-relaxed text-slate-800"
+                      className="font-mono text-[13px] leading-relaxed text-slate-300"
                       dangerouslySetInnerHTML={{ __html: highlightJson(content[uri]) }}
                     />
                   </pre>
