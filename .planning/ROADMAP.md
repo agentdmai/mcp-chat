@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2 plans
 Plans:
 - [x] 01-01-PLAN.md — Project scaffold + Express server + SSE bridge + MCP client + API routes
-- [ ] 01-02-PLAN.md — React UI shell + connection panel + status indicator + SSE integration
+- [x] 01-02-PLAN.md — React UI shell + connection panel + status indicator + SSE integration
 **UI hint**: yes
 
 ### Phase 2: Chat + Navigation
