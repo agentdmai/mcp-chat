@@ -95,7 +95,7 @@ export default function ConfigPanel() {
         )}
       </div>
 
-      <StatusBar toolCount={state.toolCount} resourceCount={state.resourceCount} />
+      <StatusBar toolCount={state.toolCount} resourceCount={state.resourceCount} pushStatus={state.pushStatus} />
     </div>
   );
 }

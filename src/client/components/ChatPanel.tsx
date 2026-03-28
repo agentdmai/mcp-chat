@@ -6,7 +6,8 @@ import MessageBubble from './MessageBubble';
 import MessageInput from './MessageInput';
 import MessageStatusPopup from './MessageStatusPopup';
 import NewMessagesPill from './NewMessagesPill';
-import type { Message, MessageStatusResult } from '../types/index';
+import JsonDrawer from './JsonDrawer';
+import type { Message, MessageStatusResult, RequestLogEntry } from '../types/index';
 
 function getTarget(activeConversation: string): string {
   if (activeConversation.startsWith('channel:')) {
@@ -32,6 +33,8 @@ export default function ChatPanel() {
     loading: boolean;
     error: string | null;
   } | null>(null);
+  const [jsonEntry, setJsonEntry] = useState<RequestLogEntry | null>(null);
+  const [jsonLoading, setJsonLoading] = useState(false);
 
   const activeConversation = state.activeConversation;
   const messages: Message[] = activeConversation
@@ -102,6 +105,7 @@ export default function ChatPanel() {
             message_id: result.message_id || tempId,
             status: 'sent',
             timestamp: result.timestamp || optimistic.timestamp,
+            requestId: result.requestId,
           },
         });
       } else {
@@ -156,6 +160,33 @@ export default function ChatPanel() {
     }
   }
 
+  async function handleShowJson(requestId: string) {
+    setJsonLoading(true);
+    setJsonEntry(null);
+    try {
+      const result = await api.getDebugLogById(requestId);
+      setJsonEntry(result.entry);
+    } finally {
+      setJsonLoading(false);
+    }
+  }
+
+  async function handleShowLastJson() {
+    setJsonLoading(true);
+    setJsonEntry(null);
+    try {
+      const result = await api.getLastDebugLog();
+      setJsonEntry(result.entry);
+    } finally {
+      setJsonLoading(false);
+    }
+  }
+
+  function handleCloseJson() {
+    setJsonEntry(null);
+    setJsonLoading(false);
+  }
+
   // Empty states
   if (state.status !== 'connected') {
     return (
@@ -201,6 +232,8 @@ export default function ChatPanel() {
         onRefresh={handleRefresh}
         onTogglePoll={handleTogglePoll}
         isRefreshing={isRefreshing}
+        onShowLastJson={handleShowLastJson}
+        hasDebugData={true}
       />
       <div
         className="flex-1 overflow-y-auto p-6 relative"
@@ -224,6 +257,7 @@ export default function ChatPanel() {
                   message={msg}
                   onClickSent={msg.direction === 'sent' ? handleClickSent : undefined}
                   onRetry={msg.direction === 'sent' && msg.status === 'error' ? handleRetry : undefined}
+                  onShowJson={handleShowJson}
                 />
                 {statusPopup && statusPopup.messageId === msg.message_id && (
                   <MessageStatusPopup
@@ -244,6 +278,7 @@ export default function ChatPanel() {
         isConnected={true}
         onSend={handleSend}
       />
+      <JsonDrawer entry={jsonEntry} loading={jsonLoading} onClose={handleCloseJson} />
     </div>
   );
 }

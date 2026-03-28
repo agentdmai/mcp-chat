@@ -1,4 +1,4 @@
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Code2 } from 'lucide-react';
 
 interface ChatToolbarProps {
   activeConversation: string | null;
@@ -6,6 +6,8 @@ interface ChatToolbarProps {
   onRefresh: () => void;
   onTogglePoll: (active: boolean) => void;
   isRefreshing: boolean;
+  onShowLastJson?: () => void;
+  hasDebugData?: boolean;
 }
 
 function getConversationTitle(key: string): string {
@@ -18,7 +20,7 @@ function getConversationTitle(key: string): string {
   return key;
 }
 
-export default function ChatToolbar({ activeConversation, polling, onRefresh, onTogglePoll, isRefreshing }: ChatToolbarProps) {
+export default function ChatToolbar({ activeConversation, polling, onRefresh, onTogglePoll, isRefreshing, onShowLastJson, hasDebugData }: ChatToolbarProps) {
   if (!activeConversation) return null;
 
   return (
@@ -33,6 +35,14 @@ export default function ChatToolbar({ activeConversation, polling, onRefresh, on
           className="p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-md"
         >
           <RefreshCw size={16} className={isRefreshing ? 'animate-spin' : ''} />
+        </button>
+        <button
+          aria-label="View last raw JSON"
+          onClick={onShowLastJson}
+          disabled={!hasDebugData}
+          className={`p-2 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-md ${!hasDebugData ? 'opacity-50 cursor-not-allowed' : ''}`}
+        >
+          <Code2 size={16} />
         </button>
         <label className="flex items-center gap-1.5">
           <input

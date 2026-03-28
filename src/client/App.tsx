@@ -1,12 +1,27 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { McpProvider, useMcp } from './context/McpContext';
 import { useSSE } from './hooks/useSSE';
+import { useApi } from './hooks/useApi';
 import Sidebar from './components/Sidebar';
 import ChatPanel from './components/ChatPanel';
 import type { SSEStatus, Message } from './types/index';
+import './styles/json-highlight.css';
 
 function AppContent() {
-  const { dispatch } = useMcp();
+  const { state, dispatch } = useMcp();
+  const api = useApi();
+
+  // Check push status once on connect
+  useEffect(() => {
+    if (state.status !== 'connected') return;
+    let cancelled = false;
+    api.getPushStatus().then((result) => {
+      if (!cancelled) {
+        dispatch({ type: 'SET_PUSH_STATUS', status: result.active ? 'active' : 'unknown' });
+      }
+    }).catch(() => { /* ignore push status errors */ });
+    return () => { cancelled = true; };
+  }, [state.status]);
 
   const handleSSEEvent = useCallback((event: string, data: unknown) => {
     if (event === 'connection-status') {

@@ -1,4 +1,4 @@
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Code2 } from 'lucide-react';
 import type { Message } from '../types/index';
 
 function formatRelativeTime(timestamp: string): string {
@@ -20,9 +20,10 @@ interface MessageBubbleProps {
   message: Message;
   onClickSent?: (messageId: string) => void;
   onRetry?: (message: Message) => void;
+  onShowJson?: (requestId: string) => void;
 }
 
-export default function MessageBubble({ message, onClickSent, onRetry }: MessageBubbleProps) {
+export default function MessageBubble({ message, onClickSent, onRetry, onShowJson }: MessageBubbleProps) {
   const isOutgoing = message.direction === 'sent';
   const isError = message.error || (message.type === 'system' && message.direction === 'received');
   const isSending = message.status === 'sending';
@@ -79,6 +80,14 @@ export default function MessageBubble({ message, onClickSent, onRetry }: Message
               Retry
             </button>
           </div>
+        )}
+        {!isSending && message.requestId && (
+          <button
+            className="text-xs text-blue-600 hover:text-blue-700 cursor-pointer inline-flex items-center gap-1 mt-1"
+            onClick={(e) => { e.stopPropagation(); onShowJson?.(message.requestId!); }}
+          >
+            <Code2 size={12} /> JSON
+          </button>
         )}
       </div>
     );
