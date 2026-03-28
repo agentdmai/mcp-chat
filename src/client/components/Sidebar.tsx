@@ -4,6 +4,8 @@ import { useApi } from '../hooks/useApi';
 import ConfigPanel from './ConfigPanel';
 import ChannelList from './ChannelList';
 import AgentList from './AgentList';
+import SkillsPanel from './SkillsPanel';
+import ResourceBrowser from './ResourceBrowser';
 
 export default function Sidebar() {
   const { state, dispatch } = useMcp();
@@ -68,6 +70,8 @@ export default function Sidebar() {
               ) : (
                 <AgentList agents={state.agents} activeKey={state.activeConversation} onSelect={handleSelect} />
               )}
+              <SkillsPanel />
+              <ResourceBrowser />
             </>
           )}
         </div>
