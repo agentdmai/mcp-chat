@@ -48,7 +48,7 @@ Plans:
 - [x] 02-01-PLAN.md — Server backend: types, tool parser, message store, poll controller, API routes
 - [x] 02-02-PLAN.md — Client state expansion + sidebar navigation (channels/agents)
 - [x] 02-03-PLAN.md — Chat UI: message bubbles, input, toolbar, auto-scroll, optimistic send
-- [ ] 02-04-PLAN.md — Message status popup, retry logic, agent alias wiring, visual verification
+- [x] 02-04-PLAN.md — Message status popup, retry logic, agent alias wiring, visual verification
 **UI hint**: yes
 
 ### Phase 3: Debug + Agent Management
