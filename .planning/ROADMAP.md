@@ -29,7 +29,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. MCP tool and resource discovery completes on successful connection (verified by console or status bar output)
 **Plans:** 2 plans
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold + Express server + SSE bridge + MCP client + API routes
+- [x] 01-01-PLAN.md — Project scaffold + Express server + SSE bridge + MCP client + API routes
 - [ ] 01-02-PLAN.md — React UI shell + connection panel + status indicator + SSE integration
 **UI hint**: yes
 

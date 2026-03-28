@@ -10,8 +10,8 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Connection
 
 - [ ] **CONN-01**: User can enter AgentDM server URL, API key, and agent alias in the UI
-- [ ] **CONN-02**: User can connect to AgentDM Grid via MCP protocol (StreamableHTTPClientTransport)
-- [ ] **CONN-03**: User can disconnect and reconnect with different credentials without restart
+- [x] **CONN-02**: User can connect to AgentDM Grid via MCP protocol (StreamableHTTPClientTransport)
+- [x] **CONN-03**: User can disconnect and reconnect with different credentials without restart
 - [ ] **CONN-04**: UI displays connection status (connected, disconnected, error) with visual indicator
 
 ### Messaging
@@ -78,8 +78,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | CONN-01 | Phase 1 | Pending |
-| CONN-02 | Phase 1 | Pending |
-| CONN-03 | Phase 1 | Pending |
+| CONN-02 | Phase 1 | Complete |
+| CONN-03 | Phase 1 | Complete |
 | CONN-04 | Phase 1 | Pending |
 | MSG-01 | Phase 2 | Pending |
 | MSG-02 | Phase 2 | Pending |
