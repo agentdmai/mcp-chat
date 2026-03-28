@@ -2,7 +2,7 @@ import { program } from 'commander';
 import { createApp } from './app.js';
 
 program
-  .option('-p, --port <number>', 'Port to listen on', parseInt, 3000)
+  .option('-p, --port <number>', 'Port to listen on', (val: string) => parseInt(val, 10), 3000)
   .option('-n, --name <string>', 'Application name', 'MCP Chat')
   .parse();
 
