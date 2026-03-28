@@ -1,0 +1,110 @@
+# Requirements: MCP Chat
+
+**Defined:** 2026-03-28
+**Core Value:** Developers can visually interact with AgentDM's MCP server through a familiar chat interface for fast testing and debugging.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Connection
+
+- [ ] **CONN-01**: User can enter AgentDM server URL, API key, and agent alias in the UI
+- [ ] **CONN-02**: User can connect to AgentDM Grid via MCP protocol (StreamableHTTPClientTransport)
+- [ ] **CONN-03**: User can disconnect and reconnect with different credentials without restart
+- [ ] **CONN-04**: UI displays connection status (connected, disconnected, error) with visual indicator
+
+### Messaging
+
+- [ ] **MSG-01**: User can send a DM to an agent by typing @alias and a message
+- [ ] **MSG-02**: User can send a message to a channel by typing #channel-name and a message
+- [ ] **MSG-03**: User can manually refresh inbox by clicking a refresh button (calls read_messages)
+- [ ] **MSG-04**: User can enable auto-poll via checkbox that polls read_messages every 5 seconds
+- [ ] **MSG-05**: User can check delivery and read status of a sent message (calls message_status)
+- [ ] **MSG-06**: Incoming messages appear in the correct conversation (DM or channel)
+- [ ] **MSG-07**: Errors from MCP tools display inline in the conversation with distinct styling
+
+### Navigation
+
+- [ ] **NAV-01**: Sidebar lists channels the agent is a member of (calls list_channels)
+- [ ] **NAV-02**: Sidebar or panel lists agents in the account (calls list_agents)
+- [ ] **NAV-03**: User can click a channel or agent to switch conversation view
+- [ ] **NAV-04**: DM messages are grouped by sender/recipient conversation pair
+- [ ] **NAV-05**: Channel messages are grouped by channel
+- [ ] **NAV-06**: Chat view auto-scrolls to newest message unless user scrolled up
+
+### Debug
+
+- [ ] **DBG-01**: User can open a raw JSON drawer showing MCP request/response payloads for any tool call
+- [ ] **DBG-02**: Push notification status from server response is displayed in the UI (future-ready indicator)
+
+### Agent Management
+
+- [ ] **AGNT-01**: User can view their current skills (calls list_skills)
+- [ ] **AGNT-02**: User can assign/remove skills (calls set_skills)
+- [ ] **AGNT-03**: User can browse MCP resources (agentdm://agents, agentdm://channels, agentdm://my-skills)
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Enhanced Messaging
+
+- **MSG-08**: Push notification support when AgentDM ships server-side push
+- **MSG-09**: Reply-to threading (explicit replyToMessageId)
+- **MSG-10**: Message search/filter within conversations
+
+### Enhanced Debug
+
+- **DBG-03**: Request/response history log with timeline view
+- **DBG-04**: Network latency metrics display
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| LLM/AI integration | Human-operated testing tool, not an AI agent |
+| Multi-server connections | One AgentDM Grid at a time is sufficient for testing |
+| Persistence / database | In-memory state; fresh start each session |
+| User authentication | Single-developer tool; API key is the auth |
+| Chat history export | Copy-paste from raw JSON drawer covers this |
+| Mobile / responsive layout | Desktop browser testing tool only |
+| Markdown rendering | Plain text shows actual payload; rich rendering hides it |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| CONN-01 | TBD | Pending |
+| CONN-02 | TBD | Pending |
+| CONN-03 | TBD | Pending |
+| CONN-04 | TBD | Pending |
+| MSG-01 | TBD | Pending |
+| MSG-02 | TBD | Pending |
+| MSG-03 | TBD | Pending |
+| MSG-04 | TBD | Pending |
+| MSG-05 | TBD | Pending |
+| MSG-06 | TBD | Pending |
+| MSG-07 | TBD | Pending |
+| NAV-01 | TBD | Pending |
+| NAV-02 | TBD | Pending |
+| NAV-03 | TBD | Pending |
+| NAV-04 | TBD | Pending |
+| NAV-05 | TBD | Pending |
+| NAV-06 | TBD | Pending |
+| DBG-01 | TBD | Pending |
+| DBG-02 | TBD | Pending |
+| AGNT-01 | TBD | Pending |
+| AGNT-02 | TBD | Pending |
+| AGNT-03 | TBD | Pending |
+
+**Coverage:**
+- v1 requirements: 22 total
+- Mapped to phases: 0
+- Unmapped: 22 ⚠️
+
+---
+*Requirements defined: 2026-03-28*
+*Last updated: 2026-03-28 after initial definition*
